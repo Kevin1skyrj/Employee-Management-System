@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Home - Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css"/>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a th:href="@{/}" class="logo">EMS</a>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" class="active">Home</a></li>
+            <li><a th:href="@{/employees}">All Employees</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="content-card">
+        <h1 class="page-title">Welcome to Employee Management System</h1>
+        
+        <div style="text-align: center; padding: 2rem;">
+            <p style="font-size: 1.2rem; color: #6b7280; margin-bottom: 2rem;">
+                Efficiently manage your organization's employee data with our comprehensive management system.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                <div style="background: #f8fafc; padding: 2rem; border-radius: 12px; border: 2px solid #e5e7eb;">
+                    <h3 style="color: #2563eb; margin-bottom: 1rem;">📋 View Employees</h3>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">View and manage all employee records in an organized table format.</p>
+                    <a class="btn" th:href="@{/employees}">View All Employees</a>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 2rem; border-radius: 12px; border: 2px solid #e5e7eb;">
+                    <h3 style="color: #059669; margin-bottom: 1rem;">➕ Add Employee</h3>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">Quickly add new employees to your organization's database.</p>
+                    <a class="btn" th:href="@{/employees/new}">Add New Employee</a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 2rem; background: #eff6ff; border-radius: 12px; border-left: 4px solid #2563eb;">
+                <h4 style="color: #1e40af; margin-bottom: 1rem;">Quick Stats</h4>
+                <p style="color: #374151;">
+                    <span style="font-weight: 600;" th:text="${employeeCount != null ? employeeCount : 'Loading...'}">Loading...</span> 
+                    employees currently in the system
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>All rights reserved 2025 - Rajat Pandey</p>
+</footer>
+</body>
+</html>
