@@ -21,6 +21,15 @@
     <div class="content-card">
         <h1 class="page-title">All Employees</h1>
         
+        <!-- Flash Messages -->
+        <div th:if="${successMessage}" class="flash-message success" id="successMessage">
+            <span th:text="${successMessage}"></span>
+        </div>
+        
+        <div th:if="${errorMessage}" class="flash-message error" id="errorMessage">
+            <span th:text="${errorMessage}"></span>
+        </div>
+        
         <div class="actions">
             <a class="btn" th:href="@{/employees/new}">+ Add New Employee</a>
         </div>
@@ -66,5 +75,31 @@
 <footer>
     <p>All rights reserved 2025 - Rajat Pandey</p>
 </footer>
+
+<script>
+// Auto-dismiss flash messages after 3 seconds
+document.addEventListener('DOMContentLoaded', function() {
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+    
+    if (successMessage) {
+        setTimeout(function() {
+            successMessage.style.opacity = '0';
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 300);
+        }, 3000);
+    }
+    
+    if (errorMessage) {
+        setTimeout(function() {
+            errorMessage.style.opacity = '0';
+            setTimeout(function() {
+                errorMessage.style.display = 'none';
+            }, 300);
+        }, 4000);
+    }
+});
+</script>
 </body>
 </html>
